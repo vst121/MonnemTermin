@@ -2,7 +2,7 @@ export type Locale = "de" | "en";
 
 export const dictionaries = {
   de: {
-    brand: "TerminStudio",
+    brand: "MonnemTermin",
     nav: {
       services: "Leistungen",
       booking: "Terminanfrage",
@@ -39,7 +39,7 @@ export const dictionaries = {
     footer: "Lokale Schriftart Inter · DE / EN bereit",
   },
   en: {
-    brand: "TerminStudio",
+    brand: "MonnemTermin",
     nav: {
       services: "Services",
       booking: "Booking",

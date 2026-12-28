@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TerminStudio – DE / EN",
+  title: "MonnemTermin – DE / EN",
   description: "Bilingual landing page with local Inter font",
 };
 

@@ -16,7 +16,7 @@
 - Lock the goal, `Non-Goals`, and context-budget rules at the repository root.
 - **Acceptance criteria:** All files are saved at the root, and the AI pushes back on requests outside `Non-Goals`.
 
-- [ ] **Task 3 — Display 6 real salon services in `app/page.tsx`**
+- [x] **Task 3 — Display 6 real salon services in `app/page.tsx`**
 - Show 6 services with duration, price range (e.g., EUR), and a "Patch Test" badge for color/highlights and keratin.
 - **Acceptance criteria:** Service cards render cleanly on mobile and can be selected.
 
@@ -28,7 +28,7 @@
 
 ## Session 4 — Database-Free Storage, Double-Booking Lock & Tracking
 
-- [ ] **Task 5 — Minimal storage & anti-`Double-Booking` lock (`lib/store.mjs` & catalog helper)**
+- [x] **Task 5 — Minimal storage & anti-`Double-Booking` lock (`lib/store.mjs` & catalog helper)**
 - Lock `slotKey` via the database-free store (JSON/file adapter with optional KV/blob backing) and return HTTP `409` on concurrent bookings for the same slot.
 - **Acceptance criteria:** Booked slots close, and duplicate requests return HTTP `409`.
 

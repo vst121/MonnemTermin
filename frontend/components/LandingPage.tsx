@@ -4,22 +4,33 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { useLocale } from "@/i18n/useLocale";
 import { Navbar } from "./Navbar";
 
-export function LandingPage() {
+type CatalogItem = {
+  id: string;
+  title: { de: string; en: string };
+  durationMin: number;
+  priceMin: number;
+  priceMax: number;
+  requiresPatchTest: boolean;
+};
+
+export function LandingPage({
+  catalog,
+  openSlots,
+}: {
+  catalog: CatalogItem[];
+  openSlots: string[];
+}) {
   const { locale, setLocale } = useLocale("de");
   const t = dictionaries[locale];
-
-  const formattedSampleDate = new Intl.DateTimeFormat(
-    locale === "de" ? "de-DE" : "en-GB",
-    {
-      weekday: "long",
+  const formatDate = (slot: string) =>
+    new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", {
+      weekday: "short",
       day: "2-digit",
       month: "2-digit",
-      year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Europe/Berlin",
-    }
-  ).format(new Date("2027-01-15T18:00:00+01:00"));
+    }).format(new Date(slot));
 
   return (
     <>
@@ -95,9 +106,9 @@ export function LandingPage() {
               gap: 16,
             }}
           >
-            {t.services.items.map((item) => (
+            {catalog.map((item) => (
               <article
-                key={item.title}
+                key={item.id}
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
@@ -106,11 +117,34 @@ export function LandingPage() {
                 }}
               >
                 <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 8px" }}>
-                  {item.title}
+                  {item.title[locale]}
                 </h3>
-                <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>
-                  {item.desc}
+                {item.requiresPatchTest && (
+                  <span
+                    style={{
+                      display: "inline-block",
+                      marginBottom: 10,
+                      padding: "3px 8px",
+                      borderRadius: 999,
+                      background: "#fef3c7",
+                      color: "#92400e",
+                      fontSize: 12,
+                      fontWeight: 600,
+                    }}
+                  >
+                    {locale === "de" ? "Patch-Test" : "Patch Test"}
+                  </span>
+                )}
+                <p style={{ margin: "0 0 6px", color: "var(--muted)", fontSize: 14 }}>
+                  {item.durationMin} min · EUR {item.priceMin}-{item.priceMax}
                 </p>
+                <a
+                  href="#booking"
+                  style={{ color: "var(--accent)", fontSize: 14, fontWeight: 600 }}
+                  aria-label={`${locale === "de" ? "Auswählen" : "Select"} ${item.title[locale]}`}
+                >
+                  {locale === "de" ? "Auswählen" : "Select"}
+                </a>
               </article>
             ))}
           </div>
@@ -131,8 +165,22 @@ export function LandingPage() {
           <p style={{ margin: "0 0 12px", color: "var(--muted)" }}>
             {t.bookingTeaser.desc}
           </p>
-          <div style={{ fontSize: 14, fontWeight: 500 }}>
-            {t.bookingTeaser.sampleLabel}: {formattedSampleDate}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {openSlots.map((slot) => (
+              <button
+                type="button"
+                key={slot}
+                style={{
+                  minHeight: 40,
+                  borderRadius: 8,
+                  border: "1px solid var(--border)",
+                  background: "#ffffff",
+                  padding: "8px 12px",
+                }}
+              >
+                {formatDate(slot)}
+              </button>
+            ))}
           </div>
         </section>
       </main>

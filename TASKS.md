@@ -12,7 +12,7 @@
 
 ## Session 2 (Module 1) — Project Map & Services Section
 
-- [ ] **Task 2 — Add project map files (`SPEC.md`, `AGENTS.md`, `GEMINI.md`, and `TASKS.md`)**
+- [x] **Task 2 — Add project map files (`SPEC.md`, `AGENTS.md`, `GEMINI.md`, and `TASKS.md`)**
 - Lock the goal, `Non-Goals`, and context-budget rules at the repository root.
 - **Acceptance criteria:** All files are saved at the root, and the AI pushes back on requests outside `Non-Goals`.
 

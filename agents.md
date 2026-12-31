@@ -1,27 +1,37 @@
-# قوانین پروژه «زیبانوبت» (`AGENTS.md`)
+Project Rules for MonnemTermin (AGENTS.md)
+Place this file at the root of the MonnemTermin repository; Antigravity CLI (agy) and Codex CLI read it automatically at the start of every session.
 
-> این فایل را در ریشه ریپوی `zibanobat` بگذارید؛ `Antigravity CLI (agy)` و `Codex CLI` در شروع هر نشست آن را **خودکار** می‌خوانند.
+0. Source of Truth, Language, and Zero AI API Cost
+   Before starting any work, always read SPEC.md and TASKS.md, and work on only one task at a time.
 
-## ۰. منبع حقیقت، زبان فارسی و صفر هزینه API
-- قبل از شروع هر کار، حتماً فایل‌های `SPEC.md` و `TASKS.md` را بخوان و فقط روی یک تسک کار کن.
-- تمام مستندات، رابط کاربری و پیام‌های خطا را به **زبان فارسی روان و راست‌به‌چپ (`RTL`)** بنویس.
-- هیچ قابلیتی از بخش `Non-Goals` و هیچ کلید API پولی هوش مصنوعی (`AI_API_KEY`) اضافه نکن.
+Write all documentation, UI copy, and error messages in clear, natural German, and English (LTR).
 
-## ۱. معماری ۱۰۰٪ سرورلس و تغییرات جراحی‌وار
-- کل بک‌اند فقط در `netlify/functions/` و توابع مشترک در `netlify/functions/_lib/` باشد (بدون VPS یا Docker).
-- خواندن و نوشتن داده فقط از طریق `_lib/store.mjs` روی `@netlify/blobs` انجام شود.
-- فایل‌های بی‌ربط به تسک فعلی را بازنویسی نکن و بدون ضرورت پکیج اضافه نصب نکن.
+Do not add any feature listed under Non-Goals or any paid AI API key (AI_API_KEY).
 
-## ۲. اعتبارسنجی و قابلیت اعتماد موتور هوشمند
-- ورودی‌های کاربر را سمت سرور با `Zod` بررسی کن (ورودی نامعتبر: کد `400` با پیام فارسی).
-- قیمت و ساعت آزاد فقط از `store.mjs` خوانده شود؛ خدمات شیمیایی (رنگ/دکلره/کراتین) همیشه هشدار تست حساسیت و `needsHumanReview: true` بگیرند.
-- تماس با API تلگرام باید `AbortSignal.timeout(10000)` و جایگزین امن در صورت قطعی داشته باشد.
+1. Platform-Agnostic Next.js Architecture, Minimal Backend, and Surgical Edits
+   Keep the frontend in Next.js and keep the backend minimal and platform-agnostic so the project deploys easily to Netlify, Vercel, or any other Node/serverless host (no VPS or Docker required; no Netlify-specific lock-in).
 
-## ۳. امنیت وب، مینی‌اپ و تلگرام
-- هرگز توکن ربات یا سکرت‌ها را داخل کد یا `public/` ننویس — فقط از `process.env` بخوان و `.env.example` را به‌روز نگه دار.
-- مسیرهای `admin-*.mjs` بدون کوکی نشست `HttpOnly` دقیقاً خطای `401` بدهند.
-- مسیر `track.mjs` هرگز `customerContact` را برنگرداند (ضد `IDOR`) و قفل `slotKey` جلوی رزرو تکراری (`409`) را بگیرد.
+Place backend route handlers in the Next.js App Router (app/api/...) or shared helpers under lib/ (avoiding netlify/functions/ coupling).
 
-## ۴. تأیید نهایی و قانون توقف ۲-ضربه
-- بعد از هر تغییر، تست/بررسی را اجرا کن، تیک تسک را در `TASKS.md` بزن و خلاصه `git status` و `git diff` را نشان بده.
-- اگر خطایی بعد از **۲ بار تلاش** حل نشد، توقف کن؛ حدس جدید نزن و ۳ علت ریشه‌ای محتمل گزارش بده.
+Keep persistence database-free and low-effort: read and write data exclusively through lib/store.mjs (e.g., a lightweight JSON/file store or pluggable KV adapter with a local file fallback—no SQL/NoSQL database required).
+
+Do not rewrite files unrelated to the current task, and do not install extra packages unless strictly necessary.
+
+2. Validation and Smart Engine Reliability
+   Validate user inputs on the server with Zod (invalid input: HTTP 400 with a clear German or English error message, according to selected language).
+
+Read prices and open slots exclusively from store.mjs; chemical services (color/bleach/keratin) must always include a patch-test warning and set needsHumanReview: true.
+
+Telegram API calls must use AbortSignal.timeout(10000) and provide a safe fallback during outages.
+
+3. Web, Mini App, and Telegram Security
+   Never hardcode bot tokens or secrets in source code or public/; read them only from process.env and keep .env.example up to date.
+
+admin-\* routes without an HttpOnly session cookie must return exactly HTTP 401.
+
+The track route must never return customerContact (anti-IDOR), and slotKey locking must prevent duplicate bookings (409).
+
+4. Verification and Two-Strike Stop Rule
+   After every change, run tests/checks, mark the task complete in TASKS.md, and summarize git status and git diff.
+
+If an error is not resolved after 2 attempts, stop; do not guess further, and report the 3 most likely root causes.

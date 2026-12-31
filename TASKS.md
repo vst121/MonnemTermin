@@ -1,47 +1,57 @@
-# چک‌لیست تسک‌های اتمیک «زیبانوبت» (`TASKS.md`)
+# Atomic Task Checklist — `MonnemTermin` (`TASKS.md`)
 
-> قانون اجرا: **هر تسک = یک چت تمیز + یک تست واقعی + یک `git commit` و `git push`.**
+> Execution rule: **One task = one clean chat + one real test + one `git commit` and `git push`.**
 
 ---
 
-## جلسه ۱ — راه‌اندازی و اولین لینک زنده
-- [x] **تسک ۱ — اسکلت Netlify و صفحه اول فارسی**
-  - ایجاد `netlify.toml`، `.gitignore` و `public/index.html` و اتصال GitHub به Netlify.
-  - **معیار تأیید:** لینک زنده `HTTPS` باز می‌شود و `.env` در `git status` نیست.
+## Session 1 — Setup & First Live Link
 
-## جلسه ۲ (ماژول ۱) — نقشه پروژه و بخش خدمات
-- [ ] **تسک ۲ — ثبت فایل‌های نقشه (`SPEC.md`، `AGENTS.md`، `CLAUDE.md` و `TASKS.md`)**
-  - قفل کردن هدف، `Non-Goals` و قوانین مهار Context در ریشه ریپو.
-  - **معیار تأیید:** هر ۴ فایل در ریشه ذخیره شده‌اند و AI به درخواست خارج از `Non-Goals` ترمز می‌زند.
-- [ ] **تسک ۳ — بخش نمایش ۶ خدمت واقعی سالن در `public/index.html`**
-  - نمایش ۶ خدمت با مدت زمان، بازه قیمت به تومان و برچسب «تست حساسیت» برای رنگ/لایت و کراتین.
-  - **معیار تأیید:** کارت‌های خدمات روی موبایل تمیز نمایش داده و انتخاب می‌شوند.
+- [x] **Task 1 — Next.js scaffold & German and English landing page**
+- Create `next.config.*`, `.gitignore`, and `app/page.tsx` (or `app/page.jsx`), and connect GitHub to a platform-agnostic host (e.g., Netlify or Vercel).
+- **Acceptance criteria:** Live `HTTPS` URL opens, and `.env` is not in `git status`.
 
-## جلسه ۳ — فرم رزرو و تلگرام سرورلس
-- [ ] **تسک ۴ — فرم رزرو + تابع `netlify/functions/book.mjs`**
-  - اعتبارسنجی `Zod` در سرور (خطای فارسی `400`)، کد رهگیری `ZN-xxxx` و ارسال پیام به تلگرام با `AbortSignal.timeout(10000)`.
-  - **معیار تأیید:** با ثبت فرم روی لینک زنده، پیام فارسی ظرف ۲ ثانیه به تلگرام مدیر می‌رسد.
+## Session 2 (Module 1) — Project Map & Services Section
 
-## جلسه ۴ — ذخیره داده، ضد تداخل و کد پیگیری
-- [ ] **تسک ۵ — ذخیره در `@netlify/blobs` و قفل ضد `Double-Booking` (`_lib/store.mjs` و `catalog.mjs`)**
-  - قفل `slotKey` و برگرداندن خطای `409` در رزرو هم‌زمان یک ساعت.
-  - **معیار تأیید:** ساعت رزروشده بسته می‌شود و درخواست تکراری کد `409` می‌دهد.
-- [ ] **تسک ۶ — موتور هوشمند ۳ مرحله‌ای رایگان (`_lib/smartEngine.mjs`)**
-  - نرمال‌سازی فارسی، تشخیص خدمات شیمیایی/حساس و خواندن قیمت واقعی از `store.mjs`.
-  - **معیار تأیید:** پیام دارای «دکلره/کراتین» پرچم بررسی انسانی و هشدار تست حساسیت می‌گیرد.
-- [ ] **تسک ۷ — صفحه پیگیری ضد `IDOR` (`track.mjs` و `public/track.html`)**
-  - نمایش وضعیت نوبت فقط با کد `ZN-xxxx` بدون برگرداندن شماره تماس یا یادداشت خصوصی.
-  - **معیار تأیید:** هیچ اطلاعات شخصی در پاسخ JSON مسیر `/api/track` وجود ندارد.
+- [ ] **Task 2 — Add project map files (`SPEC.md`, `AGENTS.md`, `GEMINI.md`, and `TASKS.md`)**
+- Lock the goal, `Non-Goals`, and context-budget rules at the repository root.
+- **Acceptance criteria:** All files are saved at the root, and the AI pushes back on requests outside `Non-Goals`.
 
-## جلسه ۵ — پنل مدیر، تلگرام دوطرفه و مینی‌اپ
-- [ ] **تسک ۸ — پنل و احراز هویت امن مدیر (`HttpOnly` و خطای `401`)**
-  - کوکی امضاشده در `_lib/auth.mjs` و محافظت از مسیرهای `admin-*.mjs` + آزادسازی قفل ساعت هنگام لغو.
-  - **معیار تأیید:** `GET /api/admin-orders` بدون کوکی دقیقاً کد `401` می‌دهد.
-- [ ] **تسک ۹ — ربات دوطرفه (`telegram-webhook.mjs`) و مینی‌اپ (`HMAC-SHA256 initData`)**
-  - دکمه‌های شیشه‌ای تایید/لغو با بررسی `secret_token` و `TELEGRAM_ADMIN_CHAT_ID`.
-  - **معیار تأیید:** کلیک روی دکمه تلگرام وضعیت نوبت را عوض می‌کند.
+- [ ] **Task 3 — Display 6 real salon services in `app/page.tsx`**
+- Show 6 services with duration, price range (e.g., EUR), and a "Patch Test" badge for color/highlights and keratin.
+- **Acceptance criteria:** Service cards render cleanly on mobile and can be selected.
 
-## جلسه ۶ — تست خودکار و تحویل نهایی
-- [ ] **تسک ۱۰ — ۵ تست خودکار (`tests/smartEngine.test.mjs`)، گزارش شبانه و خروجی `CSV` فارسی**
-  - اجرای `node --test`، خروجی اکسل با `UTF-8 BOM` ضد `CSV Injection` و مستند تحویل.
-  - **معیار تأیید:** `npm test` هر ۵ تست را سبز نشان می‌دهد و فایل `CSV` در اکسل درست باز می‌شود.
+## Session 3 — Booking Form & Serverless Telegram Route
+
+- [ ] **Task 4 — Booking form + `app/api/book/route.ts` (or `.mjs`)**
+- Validate inputs on the server with `Zod` (HTTP `400` with a clear german or English error), generate tracking code `MT-xxxx`, and send a Telegram notification with `AbortSignal.timeout(10000)`.
+- **Acceptance criteria:** Submitting the form on the live URL delivers the message to the admin in Telegram within ~2 seconds.
+
+## Session 4 — Database-Free Storage, Double-Booking Lock & Tracking
+
+- [ ] **Task 5 — Minimal storage & anti-`Double-Booking` lock (`lib/store.mjs` & catalog helper)**
+- Lock `slotKey` via the database-free store (JSON/file adapter with optional KV/blob backing) and return HTTP `409` on concurrent bookings for the same slot.
+- **Acceptance criteria:** Booked slots close, and duplicate requests return HTTP `409`.
+
+- [ ] **Task 6 — Free 3-step smart engine (`lib/smartEngine.mjs`)**
+- Normalize input text, detect chemical/sensitive services, and read live pricing from `lib/store.mjs`.
+- **Acceptance criteria:** Messages mentioning bleach/keratin get a human-review flag and a patch-test warning.
+
+- [ ] **Task 7 — Anti-`IDOR` tracking page (`/api/track` & `app/track/page.tsx`)**
+- Display booking status using only `MT-xxxx` without returning contact details or private notes.
+- **Acceptance criteria:** No personal data appears in the `/api/track` JSON response.
+
+## Session 5 — Admin Panel, Two-Way Telegram & Mini App
+
+- [ ] **Task 8 — Admin panel & auth (`HttpOnly` cookie & HTTP `401`)**
+- Signed cookie in `lib/auth.mjs`, guard `/api/admin-*` routes, and release the slot lock when a booking is cancelled.
+- **Acceptance criteria:** `GET /api/admin-orders` without a valid cookie returns HTTP `401`.
+
+- [ ] **Task 9 — Two-way bot (`/api/telegram-webhook`) & Mini App (`HMAC-SHA256 initData`)**
+- Inline confirm/cancel buttons with `secret_token` and `TELEGRAM_ADMIN_CHAT_ID` checks.
+- **Acceptance criteria:** Clicking a Telegram button updates the booking status.
+
+## Session 6 — Automated Tests & Final Handoff
+
+- [ ] **Task 10 — 5 automated tests (`tests/smartEngine.test.mjs`), nightly summary & `CSV` export**
+- Run `node --test`, export Excel-compatible `CSV` with `UTF-8 BOM` and `CSV Injection` protection, and include handoff notes.
+- **Acceptance criteria:** `npm test` passes all 5 tests, and the `CSV` file opens cleanly in Excel.

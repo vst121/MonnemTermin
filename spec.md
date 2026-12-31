@@ -1,34 +1,40 @@
-# مشخصات محصول — «زیبانوبت» (`SPEC.md` — بدون نیاز به کلید API پولی!)
+# Product Specification — `MonnemTermin` (`SPEC.md` — No Paid AI API Key Required!)
 
-> مرجع حقیقت پروژه کلاسی دوره (جلسات ۱ تا ۶): ۱۰۰٪ سرورلس و رایگان روی `Netlify` (بدون VPS و بدون Docker) و بدون هیچ کلید API خارجی پولی هوش مصنوعی.
+> Source of truth for the course project (Sessions 1–6): Built with **Next.js**, a minimal database-free backend, and platform-agnostic deployment (works easily on **Netlify**, **Vercel**, or similar hosts; no VPS, no Docker, and no paid external AI API key).
 
-## ۱. مسئله و هدف
-- **مشکل واقعی:** سالن‌های زیبایی ایرانی روزانه ده‌ها پیام درباره قیمت، مدت کار و نوبت‌های خالی می‌گیرند؛ هماهنگی دستی باعث تداخل نوبت (`Double-Booking`) و فراموشی هشدار تست حساسیت برای خدمات شیمیایی می‌شود.
-- **راه‌حل («زیبانوبت»):** وب‌اپ فارسی موبایل‌محور + مینی‌اپ و ربات دوطرفه تلگرام از روی یک کدبیس واحد (`public/` و `netlify/functions/`) با موتور قواعد هوشمند فارسی (`_lib/smartEngine.mjs`).
+## 1. Problem & Goal
 
-## ۲. نقش‌ها و دسترسی‌ها
-| نقش | مجاز به چه کارهایی است؟ | محدودیت امنیتی |
-| :--- | :--- | :--- |
-| مشتری (وب یا مینی‌اپ) | دیدن ۶ خدمت و ساعت‌های آزاد، ثبت رزرو و پیگیری فقط با کد رهگیری (`ZN-1042`) | عدم دسترسی به شماره تماس و یادداشت مشتریان دیگر (ضد `IDOR`)؛ تایید `initData` مینی‌اپ با `HMAC-SHA256` |
-| مدیر سالن (ادمین) | ورود امن در `/admin` یا مدیریت مستقیم از تلگرام (`TELEGRAM_ADMIN_CHAT_ID`)، تایید/لغو نوبت و خروجی `CSV` | مسیرهای `/api/admin-*` بدون کوکی نشست `HttpOnly` دقیقاً کد `401` برمی‌گردانند |
+* **Real problem:** Beauty salons field dozens of messages every day asking about pricing, duration, and open slots; manual coordination causes double-bookings and missed patch-test warnings for chemical services.
+* **Solution (`MonnemTermin`):** A mobile-first German and English web app plus a Telegram Mini App and two-way bot from a single Next.js codebase (`app/`, `lib/smartEngine.mjs`, and App Router API routes), keeping backend effort minimal with no database required.
 
-## ۳. جریان‌های اصلی کاربر
-1. **مشاهده و رزرو نوبت:** انتخاب یکی از ۶ خدمت واقعی سالن ← انتخاب ساعت آزاد ← ثبت فرم و اعتبارسنجی `Zod` ← دریافت کد رهگیری `ZN-xxxx` و ارسال فوری به تلگرام مدیر.
-2. **موتور قواعد هوشمند ۳ مرحله‌ای (رایگان):** نرمال‌سازی فارسی ← خواندن قیمت و ساعت واقعی از `Netlify Blobs` ← ثبت هشدار تست حساسیت و `needsHumanReview: true` برای خدمات شیمیایی (رنگ/لایت/دکلره/کراتین).
-3. **مدیریت دوطرفه:** تایید یا لغو نوبت با دکمه شیشه‌ای داخل تلگرام (و آزاد شدن خودکار قفل ساعت در صورت لغو).
+## 2. Roles & Permissions
 
-## ۴. خارج از اسکوپ نسخه ۱ (`Non-Goals`)
-- بدون درگاه پرداخت بانکی آنلاین یا بیعانه در نسخه ۱
-- بدون کلید API پولی هوش مصنوعی (`AI_API_KEY`)، بدون VPS و بدون Docker
-- بدون اپ موبایل نیتیو جداگانه برای این پروژه *(اپ اندروید در جلسه ۷ با پروژه «حساب‌یار هوشمند» ساخته می‌شود)*
+| Role | Allowed Actions | Security Boundaries |
+| --- | --- | --- |
+| Customer (Web or Mini App) | View 6 services and open slots, submit a booking, and track status by tracking code only (`MT-1042`) | No access to other customers' contact details or notes (anti-`IDOR`); Mini App `initData` verified with `HMAC-SHA256` |
+| Salon Owner (Admin) | Sign in at `/admin` or manage bookings directly in Telegram (`TELEGRAM_ADMIN_CHAT_ID`), confirm/cancel appointments, and export `CSV` | `/api/admin-*` routes without an `HttpOnly` session cookie must return HTTP `401` |
 
-## ۵. مدل داده (`@netlify/blobs`)
-- **`catalog` (۶ خدمت سالن):** `id`، `title`، `durationMin`، `priceMin`، `priceMax`، `requiresPatchTest`
-- **`bookings` (نوبت‌ها):** `trackingCode`، `slotKey` (قفل ضد `409`)، `customerName`، `customerContact` *(مخفی در `/api/track`)*، `serviceId`، `customerMessage`، `status` (`pending` / `confirmed` / `cancelled` / `done`)، `needsHumanReview`
+## 3. Core User Flows
 
-## ۶. معیارهای پذیرش نسخه ۱
-- [ ] دو رزرو هم‌زمان روی یک `slotKey` با خطای فارسی `409` متوقف می‌شوند.
-- [ ] مسیر `/api/track` هیچ شماره تماس یا پیام خصوصی لو نمی‌دهد (ضد `IDOR`).
-- [ ] مسیرهای `/api/admin-*` بدون کوکی معتبر دقیقاً `401` می‌دهند.
-- [ ] خدمات شیمیایی هشدار تست حساسیت و پرچم بررسی انسانی می‌گیرند.
-- [ ] ۵ تست خودکار (`npm test`) سبز هستند و لینک زنده روی Netlify کار می‌کند.
+1. **Browse & Book:** Pick one of 6 real salon services → choose an open slot → submit and validate with `Zod` → receive tracking code `MT-xxxx` and notify the admin in Telegram immediately.
+2. **3-Step Smart Rules Engine (Free):** Normalize input text → read live pricing and availability from `lib/store.mjs` → attach a patch-test warning and `needsHumanReview: true` for chemical services (color/highlights/bleach/keratin).
+3. **Two-Way Management:** Confirm or cancel bookings via inline buttons in Telegram (automatically releasing the slot lock on cancellation).
+
+## 4. Non-Goals (v1)
+
+* No online payment gateway or deposit flow in v1
+* No paid AI API key (`AI_API_KEY`), no VPS, no Docker, and no Netlify-only lock-in
+* No separate native mobile app for this project *(the Android app is built in Session 7 with the "Smart Ledger Assistant" project)*
+
+## 5. Data Model (Database-Free `lib/store.mjs`)
+
+* **`catalog` (6 salon services):** `id`, `title`, `durationMin`, `priceMin`, `priceMax`, `requiresPatchTest`
+* **`bookings` (appointments):** `trackingCode`, `slotKey` (anti-`409` lock), `customerName`, `customerContact` *(hidden in `/api/track`)*, `serviceId`, `customerMessage`, `status` (`pending` / `confirmed` / `cancelled` / `done`), `needsHumanReview`
+
+## 6. Acceptance Criteria (v1)
+
+* [ ] Two concurrent bookings for the same `slotKey` are blocked with HTTP `409` and a clear German or English error message.
+* [ ] `/api/track` never leaks phone numbers, contact info, or private messages (anti-`IDOR`).
+* [ ] `/api/admin-*` routes without a valid cookie return HTTP `401`.
+* [ ] Chemical services include a patch-test warning and set `needsHumanReview: true`.
+* [ ] All 5 automated tests (`npm test`) pass, and the live deployment works on Netlify, Vercel, or another target host.

@@ -1,4 +1,4 @@
-# راهنمای خودکار `Antigravity CLI` — «زیبانوبت» (`GEMINI.md`)
+# Automated `Antigravity CLI` Guide — `MonnemTermin` (`GEMINI.md`)
 
-- قبل از هر تغییر، فایل‌های `AGENTS.md`، `SPEC.md` و `TASKS.md` را در ریشه پروژه بخوان و تمام خط قرمزهای امنیتی و معماری سرورلس بدون API پولی را رعایت کن.
-- هر بار فقط روی یک تسک اتمیک از `TASKS.md` کار کن و تمام خروجی‌های کاربری و مستندات را به فارسی روان بنویس.
+- Before making any changes, read `AGENTS.md`, `SPEC.md`, and `TASKS.md` at the repository root, and strictly follow all security red lines and the minimal, database-free, platform-agnostic Next.js architecture (deployable to Netlify, Vercel, or similar hosts with zero paid AI APIs).
+- Work on only one atomic task from `TASKS.md` at a time, and write all user-facing outputs and documentation in clear, natural German and English.
